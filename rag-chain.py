@@ -1,8 +1,7 @@
 from langchain.agents.middleware import dynamic_prompt
-from langchain_anthropic import ChatAnthropic
 from langchain.agents import create_agent
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
 
 def main():
@@ -28,9 +27,10 @@ def main():
         )
         return system_message
 
-    llm = ChatAnthropic(
-        model="claude-sonnet-4-5",
-        max_tokens=1000
+    llm = ChatOpenAI(
+        model="Qwen/Qwen3-1.7B",
+        openai_api_base="http://localhost:8001/v1",
+        openai_api_key=""
     )
     agent = create_agent(
         model=llm,
